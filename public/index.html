@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nova Chat</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <h1>Nova Chat</h1>
+        <p class="tagline">Real-time rooms</p>
+      </header>
+      <section class="online-panel">
+        <h2>Online <span id="online-count" class="badge">0</span></h2>
+        <ul id="user-list" class="user-list" aria-live="polite"></ul>
+      </section>
+    </aside>
+
+    <main class="chat">
+      <header class="chat-header">
+        <div>
+          <h2>General</h2>
+          <p id="status-text" class="status">Connecting…</p>
+        </div>
+        <div id="you-pill" class="you-pill hidden" aria-live="polite"></div>
+      </header>
+
+      <section id="join-screen" class="join-screen">
+        <div class="join-card">
+          <h3>Join the conversation</h3>
+          <p>Pick a display name to start chatting.</p>
+          <form id="join-form" class="join-form">
+            <label class="sr-only" for="username-input">Username</label>
+            <input
+              id="username-input"
+              type="text"
+              maxlength="32"
+              autocomplete="username"
+              placeholder="Your name"
+              required
+            />
+            <button type="submit">Enter chat</button>
+          </form>
+          <p id="join-error" class="error" role="alert" hidden></p>
+        </div>
+      </section>
+
+      <section id="chat-screen" class="chat-screen hidden" aria-label="Messages">
+        <ol id="messages" class="messages" aria-live="polite"></ol>
+      </section>
+
+      <footer class="composer hidden" id="composer">
+        <form id="message-form" class="message-form">
+          <label class="sr-only" for="message-input">Message</label>
+          <input
+            id="message-input"
+            type="text"
+            maxlength="2000"
+            autocomplete="off"
+            placeholder="Type a message…"
+            disabled
+          />
+          <button type="submit" disabled>Send</button>
+        </form>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
